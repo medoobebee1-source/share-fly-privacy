@@ -195,15 +195,18 @@ footer{text-align:center;color:var(--muted);padding:20px;font-size:14px}
 
 <footer>© 2026 SHARE FLY. All rights reserved.</footer>
 <script>
-function setLanguage(lang){
-const en=lang==='en';
-document.getElementById('english').hidden=!en;
-document.getElementById('arabic').hidden=en;
-document.getElementById('enBtn').classList.toggle('active',en);
-document.getElementById('arBtn').classList.toggle('active',!en);
-document.documentElement.lang=lang;
-document.documentElement.dir=en?'ltr':'rtl';
+function setLanguage(lang) {
+  const en = lang === 'en';
+  document.getElementById('english').hidden = !en;
+  document.getElementById('arabic').hidden = en;
+  document.getElementById('enBtn').classList.toggle('active', en);
+  document.getElementById('arBtn').classList.toggle('active', !en);
+  document.documentElement.lang = en ? 'en' : 'ar';
+  document.documentElement.dir = en ? 'ltr' : 'rtl';
 }
+document.addEventListener('DOMContentLoaded', function () {
+  setLanguage('en');
+});
 </script>
 </body>
 </html>
